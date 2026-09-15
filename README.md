@@ -38,6 +38,17 @@
 > **This repository is the MacFansControl community hub** — translations, issue tracking, and releases. MacFansControl is a free, closed-source macOS app; the source code is not published here. **[Download MacFansControl from Releases](https://github.com/beyondthecode-bc/MacFansControl/releases/latest).**
 
 
+
+<!-- os27-compatibility:start -->
+## OS 27 compatibility
+
+Updated 2026-09-16.
+
+- **GitHub — Version 1.1.6:** OS 27 compatibility checked with Xcode 27 builds, automated helper-safety tests, and signed-artifact checks. The download supports Apple Silicon and Intel Macs.
+
+Checks use Xcode 27 builds and automated tests where available. Full testing on physical devices has not been completed. Minimum OS requirements are unchanged.
+<!-- os27-compatibility:end -->
+
 ## Screenshots
 
 <p align="center">
@@ -54,22 +65,23 @@
 
 ---
 
-## Download
+## Update or install
 
-Download the latest version from [**Releases**](https://github.com/beyondthecode-bc/MacFansControl/releases/latest). Unzip, move `MacFansControl.app` to Applications, and launch.
+1. **Existing users — update in app:** Choose the **Automatic** fan preset, then open **Settings > About > Check Now > Download & Install > Install Now**. After the app update, restart your Mac. If offered, use **Settings > General > Update Helper**; a held update keeps the existing helper and provides recovery guidance.
+2. **New installation:** download [**`MacFansControl.zip`**](https://github.com/beyondthecode-bc/MacFansControl/releases/download/v1.1.6/MacFansControl.zip), extract it, and move **`MacFansControl.app`** to **Applications**.
+3. **Manual fallback:** if the in-app updater is unavailable or fails, quit the app, extract the same ZIP, and replace the existing app in Applications. Choose Automatic before quitting; do not force helper replacement when its safety check is held.
 
-The app includes a built-in update checker — go to **Settings → About → Check Now** to see if a newer version is available and download it directly.
+## Verify the download
 
-### Verification
+- Signed with Developer ID, hardened runtime and a secure timestamp. Apple notarization accepted; ticket stapled; Gatekeeper verification passed.
+- VirusTotal: **0 malicious, 0 suspicious**; 67 undetected, 7 type-unsupported. [View the exact-file report](https://www.virustotal.com/gui/file/4aa39d30f46daed50f056dec7384d9ede64e210ba09625a3415de07e9cc2c774).
+- Asset: **`MacFansControl.zip`** (version **1.1.6**, build **4**). The sibling **`MacFansControl.zip.sha256`** contains the same checksum.
 
-Every release is scanned on [VirusTotal](https://www.virustotal.com) before publishing. You can verify the download yourself:
+**SHA-256**
 
-| | |
-|---|---|
-| **SHA-256** | `5a320d8b53815845a2e1b739018ff9cfb2c6209cd5ed9952191b7258a1ebb33d` |
-| **VirusTotal Report** | [View full scan results](https://www.virustotal.com/gui/file/5a320d8b53815845a2e1b739018ff9cfb2c6209cd5ed9952191b7258a1ebb33d) |
-
-To verify the hash locally: `shasum -a 256 MacFansControl.zip`
+```text
+4aa39d30f46daed50f056dec7384d9ede64e210ba09625a3415de07e9cc2c774
+```
 
 ## Features
 
