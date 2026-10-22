@@ -67,21 +67,29 @@ Checks use Xcode 27 builds and automated tests where available. Full testing on 
 
 ## Update or install
 
-1. **Existing users — update in app:** Choose the **Automatic** fan preset, then open **Settings > About > Check Now > Download & Install > Install Now**. After the app update, restart your Mac. If offered, use **Settings > General > Update Helper**; a held update keeps the existing helper and provides recovery guidance.
-2. **New installation:** download [**`MacFansControl.zip`**](https://github.com/beyondthecode-bc/MacFansControl/releases/download/v1.1.6/MacFansControl.zip), extract it, and move **`MacFansControl.app`** to **Applications**.
+1. **Existing users — update in app:** open **Settings > About > Check Now > Download & Install > Install Now**. If `MacFansControl.app` belongs to your user it is replaced without a password; an app installed by another account asks for an administrator password once. Updating from 1.1.6 or earlier uses that version's installer one last time, so it asks for the password once. After the app relaunches, choose the **Automatic** fan preset, open **Settings > General**, and click **Update Helper** if it is offered; a held update keeps the existing helper and provides recovery guidance.
+2. **New installation:** download [**`MacFansControl-v1.1.8.zip`**](https://github.com/beyondthecode-bc/MacFansControl/releases/download/v1.1.8/MacFansControl-v1.1.8.zip), extract it, and move **`MacFansControl.app`** to **Applications**. Release files are named `MacFansControl-v<version>.zip`; the [latest release](https://github.com/beyondthecode-bc/MacFansControl/releases/latest) always has the current one.
 3. **Manual fallback:** if the in-app updater is unavailable or fails, quit the app, extract the same ZIP, and replace the existing app in Applications. Choose Automatic before quitting; do not force helper replacement when its safety check is held.
 
 ## Verify the download
 
 - Signed with Developer ID, hardened runtime and a secure timestamp. Apple notarization accepted; ticket stapled; Gatekeeper verification passed.
-- VirusTotal: **0 malicious, 0 suspicious**; 67 undetected, 7 type-unsupported. [View the exact-file report](https://www.virustotal.com/gui/file/4aa39d30f46daed50f056dec7384d9ede64e210ba09625a3415de07e9cc2c774).
-- Asset: **`MacFansControl.zip`** (version **1.1.6**, build **4**). The sibling **`MacFansControl.zip.sha256`** contains the same checksum.
+- VirusTotal: **0 malicious, 0 suspicious**; 62 undetected, 5 timeouts, 8 type-unsupported. [View the exact-file report](https://www.virustotal.com/gui/file/b05c3f484a6e2bc72afeee870e6b29018975ab6aa580bc6b7e505a834da9a3f6).
+- Asset: **`MacFansControl-v1.1.8.zip`** (version **1.1.8**, build **6**). The sibling **`MacFansControl-v1.1.8.zip.sha256`** contains the same checksum, and the in-app updater refuses any download that does not match it.
 
 **SHA-256**
 
 ```text
-4aa39d30f46daed50f056dec7384d9ede64e210ba09625a3415de07e9cc2c774
+b05c3f484a6e2bc72afeee870e6b29018975ab6aa580bc6b7e505a834da9a3f6
 ```
+
+To check a download yourself, put the ZIP and its `.sha256` file in the same folder and run:
+
+```bash
+shasum -a 256 -c MacFansControl-v1.1.8.zip.sha256
+```
+
+It prints `MacFansControl-v1.1.8.zip: OK` when the file is intact.
 
 ## Features
 
@@ -224,17 +232,17 @@ If you launch the app directly from the downloaded zip without extracting it fir
 
 This happens because macOS mounts zip contents as a read-only volume — the app can't move itself from there.
 
-### Administrator password required when installing an update
+### Administrator password when installing an update
 
-When you click **Install Now** in **Settings → About**, macOS will show a password prompt before replacing the app in `/Applications`. This is expected — the app needs elevated permissions to overwrite itself.
+From version 1.1.7, **Install Now** in **Settings → About** replaces `MacFansControl.app` without a password when the app belongs to your user. macOS asks for an administrator password only when the app was installed by another account, for example when it is owned by root in `/Applications`, or when you update from 1.1.6 or earlier, whose installer always asks once.
 
 <p align="center">
   <img src="docs/troubleshooting-update-permission.png" alt="Install failed: MacFansControl couldn't be removed because you don't have permission to access it." width="520">
 </p>
 
-> If you see the error above ("couldn't be removed because you don't have permission") instead of a password prompt, you are on **v1.1.2 or earlier**. Download **v1.1.3** or later from [Releases](https://github.com/beyondthecode-bc/MacFansControl/releases/latest) and install it manually — the issue is fixed in that version.
+> If you see the error above ("couldn't be removed because you don't have permission") instead of a password prompt, you are on **v1.1.2 or earlier**. Download the latest version from [Releases](https://github.com/beyondthecode-bc/MacFansControl/releases/latest) and install it manually — the issue is fixed since v1.1.3.
 
-Use a macOS account with **Administrator** rights. On most personal Macs this is the default. If you are on a managed or work Mac with a Standard account, either ask your IT admin to install the update or download the zip from [Releases](https://github.com/beyondthecode-bc/MacFansControl/releases/latest) and replace the app manually.
+When a password is needed, use a macOS account with **Administrator** rights. If you are on a managed or work Mac with a Standard account, either ask your IT admin to install the update or download the ZIP from [Releases](https://github.com/beyondthecode-bc/MacFansControl/releases/latest) and replace the app manually.
 
 ### The app doesn't appear after launching
 
